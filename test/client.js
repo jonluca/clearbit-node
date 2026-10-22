@@ -210,9 +210,10 @@ describe('Client', function () {
     });
 
     it('can handle unknown errors', function () {
+      // Use a valid HTTP status without a standard reason phrase.
       mock
         .get('/v1')
-        .reply(600);
+        .reply(599);
       return expect(client.request({
         api: 'person',
         path: ''

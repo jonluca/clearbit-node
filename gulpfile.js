@@ -1,25 +1,22 @@
 'use strict';
 
-var gulp    = require('gulp');
-var plugins = require('gulp-load-plugins')();
-var argv    = require('yargs').argv;
+var gulp  = require('gulp');
+var spawn = require('child_process').spawn;
+var argv  = require('yargs').argv;
+
+function run(script, args) {
+  return spawn(process.execPath, [require.resolve(script)].concat(args), {
+    stdio: 'inherit'
+  });
+}
 
 gulp.task('lint', function () {
-  return gulp.src(['./src/**/*.js', './test/**/*.js', 'gulpfile.js'])
-    .pipe(plugins.jshint())
-    .pipe(plugins.jshint.reporter('jshint-stylish'))
-    .pipe(plugins.jshint.reporter('fail'));
+  return run('jshint/bin/jshint', ['src', 'test', 'gulpfile.js', '--reporter=' + require.resolve('jshint-stylish')]);
 });
 
-gulp.task('cover', function () {
-  return gulp.src('./src/**/*.js')
-    .pipe(plugins.istanbul());
-});
-
-gulp.task('test', ['cover'], function () {
-  return gulp.src('./test/**/*.js')
-    .pipe(plugins.mocha({
-      grep: argv.grep
-    }))
-    .pipe(plugins.istanbul.writeReports());
+gulp.task('test', function () {
+  var args = ['--reporter=lcov', '--reporter=text', process.execPath,
+    require.resolve('mocha/bin/mocha.js'), 'test/**/*.js'];
+  if (argv.grep) args = args.concat(['--grep', argv.grep]);
+  return run('nyc/bin/nyc.js', args);
 });

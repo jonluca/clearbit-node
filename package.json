@@ -4,7 +4,8 @@
   "description": "Client for Clearbit.co business intelligence APIs",
   "main": "./src",
   "scripts": {
-    "test": "gulp test"
+    "test": "gulp test",
+    "lint": "gulp lint"
   },
   "repository": {
     "type": "git",
@@ -30,15 +31,13 @@
   "devDependencies": {
     "chai": "1",
     "chai-as-promised": "4",
-    "gulp": "3",
-    "gulp-istanbul": "0.3",
-    "gulp-jshint": "1",
-    "gulp-load-plugins": "0.7",
-    "gulp-mocha": "1",
+    "gulp": "5.0.1",
     "jshint-stylish": "1",
-    "mocha": "1",
-    "nock": "0.42",
+    "mocha": "12.0.3",
+    "nock": "14.0.17",
     "sinon": "1",
-    "yargs": "1"
+    "yargs": "1",
+    "nyc": "18.0.0",
+    "jshint": "2.13.6"
   }
 }
